@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeyMe — Minimal Keystroke &amp; Bind Overlay for macOS</title>
+  <meta name="description" content="A minimal, translucent macOS overlay that displays live keystrokes, shortcuts, and custom bind labels for observers, demos, and testing." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">⌘</span>
+        <span>KeyMe</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demo">Live Demo</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="pill">macOS 14+ • Native SwiftUI • Menu Bar Utility</div>
+        <h1>Show every key and bind, effortlessly.</h1>
+        <p class="subtitle">
+          KeyMe is a minimal, translucent floating overlay for macOS. Illustrate keyboard shortcuts,
+          gaming binds, and combos to an observer in real time—without cluttering your screen.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/kfroemming/keyme/releases/latest/download/KeyMe-1.0.0.dmg">
+            Download KeyMe 1.0.0 (.dmg)
+          </a>
+          <a class="btn btn-secondary" href="#demo">
+            Try Interactive Demo
+          </a>
+        </div>
+        <p class="meta-note">Free &amp; open source • Universal macOS app bundle • No Dock icon</p>
+      </div>
+
+      <div class="hero-stage" id="demo">
+        <div class="mock-desktop">
+          <div class="mock-window">
+            <div class="mock-titlebar">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="mock-title">Interactive Preview — Press any key on your keyboard</span>
+            </div>
+            <div class="mock-editor">
+              <div class="demo-controls">
+                <button class="chip active" id="auto-demo-btn" type="button">Auto-Demo: On</button>
+                <button class="chip" data-combo="⌘+K" data-label="Command Palette" type="button">⌘ + K</button>
+                <button class="chip" data-combo="⌘+⇧+P" data-label="All Commands" type="button">⌘ + ⇧ + P</button>
+                <button class="chip" data-combo="⌃+C" data-label="Interrupt" type="button">⌃ + C</button>
+                <button class="chip" data-combo="W" data-label="Move Forward" type="button">W</button>
+                <button class="chip" data-combo="Space" data-label="Jump / Confirm" type="button">Space</button>
+              </div>
+              <p class="demo-hint">
+                Click a preset above or press keys on your physical keyboard to test the overlay live.
+              </p>
+            </div>
+          </div>
+
+          <!-- Simulated KeyMe Floating Overlay -->
+          <div class="keyme-hud" id="hud-overlay" role="status" aria-live="polite">
+            <div class="hud-keys" id="hud-keys">
+              <span class="keycap mod">⌘</span>
+              <span class="plus">+</span>
+              <span class="keycap">K</span>
+            </div>
+            <div class="hud-bind" id="hud-bind">
+              <span class="tag-icon">🏷</span>
+              <span id="hud-bind-text">Command Palette</span>
+            </div>
+            <div class="hud-trail" id="hud-trail">
+              <span class="trail-pill">⌘+K</span>
+              <span class="trail-pill">W</span>
+              <span class="trail-pill">Space</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features container" id="features">
+      <h2>Built for Explaining &amp; Testing Binds</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Minimal Translucent Overlay</h3>
+          <p>
+            Floats cleanly above full-screen apps, editors, and games with adjustable opacity
+            (30%–80%) and zero Dock clutter.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Custom Bind Labels</h3>
+          <p>
+            Map any key or chord like <code>⌘+K</code> or <code>W</code> to human-readable bind names
+            so observers immediately know what each press does.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Click-Through Mode</h3>
+          <p>
+            Toggle Click-Through from the menu bar so the overlay never intercepts mouse clicks
+            while you work or play underneath.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Privacy &amp; Shortcut Filters</h3>
+          <p>
+            Pause capture anytime with one click, or switch to <strong>Shortcuts Only</strong> mode
+            to hide regular typing and show only modifier combos.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="install container" id="install">
+      <div class="install-box">
+        <div>
+          <h2>Install KeyMe on macOS</h2>
+          <ol class="steps">
+            <li>Download <strong>KeyMe-1.0.0.dmg</strong> from GitHub Releases (or build locally with <code>./scripts/package-dmg.sh</code>).</li>
+            <li>Open the disk image and drag <strong>KeyMe.app</strong> into <strong>Applications</strong>.</li>
+            <li>Launch KeyMe and click <strong>Enable Global Keys</strong> to grant Accessibility permission in System Settings.</li>
+          </ol>
+        </div>
+        <div class="install-actions">
+          <a class="btn btn-primary" id="release-download-btn" href="https://github.com/kfroemming/keyme/releases/latest">
+            Get Latest Release
+          </a>
+          <span class="small-note">Requires macOS 14.0 (Sonoma) or newer</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>KeyMe • Native macOS Keybind Visualizer</span>
+    <span>Built with SwiftUI &amp; AppKit</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
